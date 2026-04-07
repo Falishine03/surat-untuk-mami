@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Surat dari Bayi untuk Mami tercinta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fff3e8 0%, #ffe0e7 100%);
+            font-family: 'Segoe UI', 'Georgia', 'Times New Roman', serif;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: "🌸🌷💖";
+            font-size: 200px;
+            position: fixed;
+            bottom: -30px;
+            left: -70px;
+            opacity: 0.1;
+            pointer-events: none;
+            transform: rotate(-10deg);
+            z-index: 0;
+        }
+        body::after {
+            content: "✨💌✨";
+            font-size: 180px;
+            position: fixed;
+            top: -20px;
+            right: -60px;
+            opacity: 0.1;
+            pointer-events: none;
+            transform: rotate(10deg);
+            z-index: 0;
+        }
+
+        .card {
+            max-width: 880px;
+            width: 100%;
+            background: rgba(255, 255, 250, 0.97);
+            backdrop-filter: blur(1px);
+            border-radius: 2.5rem;
+            box-shadow: 0 35px 55px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 190, 200, 0.5);
+            overflow: hidden;
+            z-index: 2;
+            animation: fadeIn 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .photo-frame {
+            width: 100%;
+            height: 380px;
+            background: #f5cdde;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .photo-frame img:hover {
+            transform: scale(1.02);
+        }
+        .photo-placeholder {
+            text-align: center;
+            color: #b34180;
+            font-size: 1rem;
+            background: #ffeef4;
+            padding: 1rem;
+            border-radius: 30px;
+            font-style: italic;
+        }
+        .photo-caption {
+            position: absolute;
+            bottom: 18px;
+            right: 20px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(6px);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-family: monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .letter-paper {
+            padding: 2.2rem 2rem 2rem 2rem;
+        }
+        .title {
+            text-align: center;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #b43b6e;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        .sub {
+            text-align: center;
+            color: #c27194;
+            border-bottom: 2px dashed #f9cfdf;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 1.5rem;
+            padding-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        .greeting {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #a53f6b;
+            margin-bottom: 1rem;
+            border-left: 5px solid #f2a0bb;
+            padding-left: 1rem;
+        }
+        .surat-body {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #2e241f;
+            text-align: justify;
+        }
+        .surat-body p {
+            margin-bottom: 1.2rem;
+        }
+        .surat-body .underline {
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-decoration-color: #d45c8c;
+        }
+        .surat-body .bold {
+            font-weight: 700;
+            color: #b34180;
+        }
+        .surat-body .italic {
+            font-style: italic;
+        }
+        .surat-body .highlight-wrong {
+            background-color: #ffe0e7;
+            padding: 0 4px;
+            border-radius: 12px;
+            font-weight: 500;
+            text-decoration: underline;
+            text-decoration-style: dotted;
+        }
+        .signature-block {
+            margin-top: 2rem;
+            text-align: right;
+            border-top: 1px solid #f0c0d0;
+            padding-top: 1.5rem;
+            font-style: italic;
+            color: #8b4e6b;
+        }
+        .signature-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 6px;
+            font-style: normal;
+            color: #b34180;
+        }
+        .date {
+            text-align: right;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            color: #b4829b;
+        }
+        .heart-end {
+            text-align: center;
+            margin: 1.2rem 0 0;
+            font-size: 1.5rem;
+            letter-spacing: 6px;
+            color: #e77ca3;
+        }
+        footer {
+            background: #fff0f5;
+            padding: 0.9rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #b16f8c;
+            border-top: 1px solid #ffdae7;
+            font-family: monospace;
+        }
+        @media (max-width: 650px) {
+            .photo-frame {
+                height: 280px;
+            }
+            .letter-paper {
+                padding: 1.5rem;
+            }
+            .surat-body {
+                font-size: 0.98rem;
+            }
+            .title {
+                font-size: 1.6rem;
+            }
+        }
+        .instruction {
+            background: #fef1f5;
+            margin: 0 1.5rem 1.5rem 1.5rem;
+            padding: 0.6rem;
+            border-radius: 60px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #bc6f90;
+        }
+        .instruction code {
+            background: white;
+            padding: 3px 8px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="photo-frame">
+        <img id="fotoMami" src="foto-mami.jpg" alt="Foto Mami tercinta" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=photo-placeholder>🌸 Foto Mami akan muncul di sini 🌸<br><span style=font-size:12px>Ganti src=&quot;foto-mami.jpg&quot; dengan nama file foto Anda</span></div>';">
+        <div class="photo-caption">💖 untuk Mami tersayang 💖</div>
+    </div>
+
+    <div class="letter-paper">
+        <div class="title">💌 Surat untuk Mami 💌</div>
+        <div style="text-align: center;"><span class="sub">dari Bayi yang selalu menyayangi</span></div>
+
+        <div class="greeting">Halo Mami.</div>
+        <div class="surat-body">
+            <p>Ini ada surat dari Bayi.</p>
+            <p>Baca sampe abis neh.</p>
+            <p><em>*Baca pake nada rendah neh</em></p>
+
+            <p><span class="bold">1. Cinta tidak membutuhkan Syarat untuk tinggal</span></p>
+            <p>Kalo mami nda kase perhatian, untuk apa bayi tetap bertahan?<br>
+            <span class="highlight-wrong">[SALAH]</span></p>
+            <p>Orang-orang bilang begini:<br>
+            Coba kase brenti chat pa mami --- selama 3 hari, 1 minggu, 1 bulan.... --- kong tunggu apakah mami mo cari pa bayi ato nda. <br>
+            Kalo mami cari (perhatian) berarti kemungkinan besar mami Cinta, kalo nda itu tandanya berarti mami nda ada perasaan, dan bayi nda perlu lagi mengejar Cintanya Mami. </p>
+            <p>Sekali lagi, itu <span class="highlight-wrong">[SALAH]</span>.</p>
+            <p><span class="bold underline">Kenapa?</span></p>
+            <p>Pertama, <span class="bold underline">Cinta itu tidak menuntut apapun</span>.</p>
+            <p>Kalo bayi cinta pa mami karna mengharapkan perhatian, itu bukan cinta namanya, itu <span class="bold">tuntutan</span>. Nda bisa dipungkiri semua orang butuh perhatian. Tetapi bukan karna nda ada perhatian sehingga bayi akhirnya kase tinggal mami.</p>
+            <p>Misalnya, bayi cinta pa mami karna bayi suka mami perhatian pa bayi. Jadi, kalo mami so nda perhatian tantu bayi punya cinta ilang.<br>
+            - Alasan ada = Cinta ada, Alasan hilang = Cinta Hilang</p>
+            <p>Bayi tidak begitu.<br>
+            Bayi cinta pa mami karna itu mami, bukang karna ada alasan. </p>
+            <p>Bayi tidak peduli sekalipun orang atau mami anggap bayi ini "bodoh," ato "cinta masa nda dapa balas". <br>
+            Karna memang begitulah Cinta,</p>
+            <p><em>"Dia akan tetap bertahan (selamanya) meskipun dia tahu dia akan merasakan luka yang luar biasa."</em></p>
+            <p><span class="bold">Kesimpulan</span><br>
+            "Kalo bayi nda ada alasan untuk mencintai mami,<br>
+            Kenapa bayi musti cari alasan untuk pergi dari mami?"</p>
+            <p>--- Bayi</p>
+
+            <p><span class="bold">2. Cinta tak bisa dipaksakan untuk pergi</span></p>
+            <p>"Cinta sejati adalah Merelakan".<br>
+            Itu kesalahan besar.</p>
+            <p>Cinta (Perasaan) itu murni lahir secara alami.<br>
+            Dia bukang ada karna Paksaan. </p>
+            <p>Mami bilang, "mami punya perasaan itu nda bisa dipaksakan".<br>
+            Kalo begitu, bayi juga,<br>
+            Bayi punya perasaan yang tulus ini, <br>
+            Mami nda bisa paksakan untuk pergi.</p>
+            <p>> Karna perasaan ini memang murni keluar dari bayi punya hati yang tulus.</p>
+            <p>Jadi, kalo mami bilang "Relakan," itu mustahil. <br>
+            Sekalipun mami nda ada perasaan pa bayi, sekalipun mami marah, sekalipun mami bajauh. Bayi nda bisa apa-apa mo kase ilang ini perasaan.</p>
+            <p>Kalo bayi punya perasaan datang dengan tulus,<br>
+            Tolong, mami, jangan paksa dia pigi.</p>
+
+            <p><span class="bold">3. Analogi Coklat</span></p>
+            <p>Anggap coklat ini sama deng cinta, ketulusan, perhatian ....</p>
+            <p>Analoginya sama deng bayi kirim coklat dengan tulus pa mami.</p>
+            <p>Bayi memang rajin kase coklat, cuma coklat itu bayi nda kase langsung, karna kendala jarak (LDR) --- kendati sesekali torang bakudapa.</p>
+            <p>Bagimana kalo ada orang yang kase coklat pa mami --- entah tiap hari ato jarang, entah tulus ato nda --- kemungkinan mami mo ambe, mungkin karna mami terpaksa ato memang mami suka..</p>
+            <p>Karna beda depe sensi kalo seseorang kase coklat dari jauh deng kase langsung.</p>
+            <p>Torang kira-kira begitu.</p>
+            <p>Memang bayi kase trus bayi coklat pa mami. <br>
+            Coklat yang dibuat dengan cinta dan ketulusan.</p>
+            <p>Mungkin, mami so rasa bosan deng bayi punya coklat, deng mami barangkali suka mo rasa coklat dengan rasa baru. <br>
+            Apalagi kalo coklat itu seseorang kase pa mami secara langsung. Tentu mami lebe suka, tambah lagi kalo makang berdua. </p>
+            <p>Jadi, bayi memang ada kesalahan.<br>
+            Salahnya bukang karna bayi yang nda ja kase coklat pa mami ato begimana bayi punya rasa coklat, <br>
+            Tapi begimana depe cara bayi kase coklat pa mami, <br>
+            Itu yang beking mami bosan bayi punya coklat, sampe mami suka rasa coklat lain.</p>
+
+            <p><span class="bold">4. Akhirnya</span></p>
+            <p><em>"Cinta tidak membutuhkan syarat untuk tinggal, <br>
+            Dan tidak membutuhkan alasan untuk pergi.<br>
+            Ia datang karna kemurnian hati, dan bertahan karna ketulusan --- bukan karna alasan."</em></p>
+            <p>--- Bayi</p>
+
+            <p>Surat dari Bayi, Kepada Mami tercinta.</p>
+        </div>
+
+        <div class="signature-block">
+            Dengan segenap rasa,<br>
+            <div class="signature-name">Bayi</div>
+        </div>
+        <div class="date">Manado, 7 April 2026</div>
+        <div class="heart-end">❤️ ❤️ ❤️</div>
+    </div>
+
+    <div class="instruction">
+        📸 <strong>Cara ganti foto Mami:</strong> Simpan file foto dengan nama <code>foto-mami.jpg</code> di folder yang sama dengan file web ini.
+    </div>
+    <footer>
+        💌 Untuk Mami dari Bayi — cinta tulus tanpa syarat 💌
+    </footer>
+</div>
+</body>
+</html>
